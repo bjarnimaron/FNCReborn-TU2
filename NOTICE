@@ -17,7 +17,8 @@ project/src/fnc_hooks.cpp, project/src/fnc_sampler.cpp,
 project/src/fnc_settings_menu.cpp, project/src/player_camera.cpp,
 tools/display_tab/aptpatch_display.py, scripts/setup.ps1, README.md and
 docs/BUILDING.md. Added files: project/src/fnc_dlc_unlock.cpp,
-project/src/fnc_skill_cap.cpp, tools/fnc_content/ and docs/TU2_AND_DLC.md.
+project/src/fnc_skill_cap.cpp, project/src/fnc_stat_editor.cpp,
+tools/fnc_content/ and docs/TU2_AND_DLC.md.
 The modifications are released under the same license.
 
 "Fight Night" and "Fight Night Champion" are trademarks of their owner. FNC

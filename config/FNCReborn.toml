@@ -13,6 +13,8 @@ fnc_skill_level_cap = 320    # Legacy Mode skill level cap: 220 (original) .. 34
 license_mask = 4294967295    # report every DLC license as owned
 fnc_debug_menu = false       # developer menu (restart after changing)
 fnc_cache_drive = true       # the game's cache: drive, needed for instant replays
+fnc_skip_intro = false       # skip the EA logo and intro movie at start-up
+fnc_stat_editor = true       # live stat block (exported fnc_stats) for memory editors
 
 # Frame rate cap: 30 (original), 60, 120 or 144.
 fnc_frame_rate = 60

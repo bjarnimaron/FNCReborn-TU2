@@ -87,6 +87,7 @@ const Row kRows[] = {
     {214, "fnc_fp_enable", {"false", "true"}, 2, 1, true, false},
     {215, "fnc_view_first_person", {"false", "true"}, 2, 0, true, false},
     {216, "fnc_view_boxer", {"0", "1"}, 2, 0, true, true},
+    {217, "fnc_skip_intro", {"false", "true"}, 2, 0, true, false},
 };
 
 inline uint8_t* Host(uint8_t* base, uint32_t a) {

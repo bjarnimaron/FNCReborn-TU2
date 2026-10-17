@@ -98,3 +98,44 @@ void Mount() {
   REXLOG_INFO("[FNC-CACHE] cache: is {}", dir.string());
 }
 }  // namespace fnc_cache
+
+// ---------------------------------------------------------------------------
+// Skip the start-up movies.
+// At start-up sub_82DBC770 tells the menus to begin the boot flow: "StartFullBootflow" (EA
+// logo, intro movie) or, when the game is returning to the menus, "StartQuickBootflow". Both
+// go through sub_82837D38(?, scope "_global", event name, args, ...). With fnc_skip_intro the
+// full boot flow is replaced by the quick one, the game's own short path (no EA logo).
+REXCVAR_DEFINE_BOOL(fnc_skip_intro, false, "Game", "Skip the EA logo and intro movies at start-up");
+
+extern "C" void __imp__sub_82837D38(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_82837D38(PPCContext& __restrict ctx, uint8_t* base) {
+  constexpr uint32_t kStartFullBootflow = 0x821FFE60;   // "StartFullBootflow"
+  constexpr uint32_t kQuickScope = 0x821FFE90;          // "_global"
+  constexpr uint32_t kStartQuickBootflow = 0x821FFE7C;  // "StartQuickBootflow"
+  if (ctx.r5.u32 == kStartFullBootflow && REXCVAR_GET(fnc_skip_intro)) {
+    REXLOG_INFO("[FNC-INTRO] start-up movies skipped (fnc_skip_intro)");
+    ctx.r4.u64 = kQuickScope;
+    ctx.r5.u64 = kStartQuickBootflow;
+    ctx.r6.u64 = 0;  // the quick boot flow takes no arguments
+  }
+  __imp__sub_82837D38(ctx, base);
+}
+
+// The quick boot flow still plays the Fight Night intro movie (boot screen CUSTOM_FN4): the menu
+// asks ION_Media.GetVideoAttributes (implementation sub_82DD8CE0, r4 = video type) for its
+// path. Type 3 is that intro (type 0 the EA logo, 1 the attract video). With fnc_skip_intro the
+// first type-3 request of the session gets no attributes, so the boot flow finds no movie and
+// moves on to the title screen; later requests (watching it from a menu) are answered normally.
+extern "C" void __imp__sub_82DD8CE0(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_82DD8CE0(PPCContext& __restrict ctx, uint8_t* base) {
+  constexpr uint32_t kIntroVideoType = 3;
+  static bool boot_intro_seen = false;
+  if (ctx.r4.u32 == kIntroVideoType && !boot_intro_seen) {
+    boot_intro_seen = true;
+    if (REXCVAR_GET(fnc_skip_intro)) {
+      REXLOG_INFO("[FNC-INTRO] intro movie skipped (fnc_skip_intro)");
+      return;  // the caller's result holder stays empty: no movie
+    }
+  }
+  __imp__sub_82DD8CE0(ctx, base);
+}

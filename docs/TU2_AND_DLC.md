@@ -121,6 +121,30 @@ called from `FncApp::OnPreLaunchModule`) mounts `Documents\FNCReborn-TU2\cache_d
 as `cache:` before the game starts, like Xenia's `mount_cache`.
 `fnc_cache_drive = false` turns it off.
 
+## Skipping the start-up movies (`fnc_skip_intro`)
+
+At start-up `sub_82DBC770` sends the menus either `StartFullBootflow` (legal screens, EA
+logo, intro) or `StartQuickBootflow` (used when returning to the menus). Both go through
+`sub_82837D38`; with `fnc_skip_intro` the full boot flow is replaced by the quick one. The
+quick flow still plays the Fight Night intro (boot screen `CUSTOM_FN4`), whose path the menu
+asks for through `ION_Media.GetVideoAttributes` (implementation `sub_82DD8CE0`, video type
+3). The first type-3 request of a session gets no attributes, so the boot flow finds no movie
+and continues to the title screen. Both hooks are in `project/src/fnc_hooks.cpp`.
+
+## Live stat block (`fnc_stat_editor`)
+
+A boxer's stats never sit at one address: every read copies the boxer's database row (236
+big-endian 32-bit columns) into a short-lived record, so memory scanners only find stale
+copies. `project/src/fnc_stat_editor.cpp` exports a fixed block, `fnc_stats`, from
+`FNCReborn.exe` (little-endian 32-bit values: `"FNCSTATS"`, version, boxer ID, refresh count,
+edits applied, then 27 values: the six attributes, cuts, swelling, XP, money and the 17 skill
+levels). Whenever the game loads a boxer record (`sub_82DA2080`) for the Legacy boxer (learned
+from `sub_82DC7B08`, GetBoxerInfoForSkillGrowth), values changed in the block are written into
+the record (record function +40) and saved (+68), then the block is refreshed (+28). Columns:
+skills 110-126, attributes 127-132, cuts 133, swelling 134, XP 199, money 235.
+A memory editor such as Cheat Engine can address the block by its export name, `fnc_stats`;
+changed values take effect the next time the game reads the boxer (re-open a Legacy screen).
+
 ## Not covered
 
 - The Fight Night Store screen: it needs EA's servers, and its catalog came from

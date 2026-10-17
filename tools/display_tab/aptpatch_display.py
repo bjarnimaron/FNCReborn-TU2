@@ -43,6 +43,7 @@ TABS = [  # (category id, tab name, rows); a row = (title, labels) -> setting id
         ('PLAYER CAMERA (RESTART)', ['OFF', 'ON']),
         ('PLAYER CAMERA VIEW (RESTART)', ['THIRD PERSON', 'FIRST PERSON']),
         ('PLAYER CAMERA BOXER (RESTART)', ['BOXER 1', 'BOXER 2']),
+        ('SKIP INTRO MOVIES (RESTART)', ['OFF', 'ON']),
     ]),
 ]
 CONTEXTS = ['FROM_MAIN_MENU', 'FROM_PAUSE_MENU', 'FROM_MOVIE_PAUSE_MENU', 'FROM_TRAINING_PAUSE_MENU',

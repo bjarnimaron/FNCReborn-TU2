@@ -53,6 +53,7 @@ add_executable(fnc WIN32
     src/player_camera.cpp
     src/fnc_dlc_unlock.cpp
     src/fnc_skill_cap.cpp
+    src/fnc_stat_editor.cpp
 )
 if(WIN32)
     target_sources(fnc PRIVATE res/FNCReborn.rc)

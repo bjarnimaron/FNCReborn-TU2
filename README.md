@@ -21,6 +21,10 @@ work offline**:
 - A new **EXTRAS** tab in the Settings screen to switch these on and off.
 - **Instant replays** (knockdown replays and round highlights) work: the game
   gets the `cache:` drive it keeps its replay data on.
+- **Skip the start-up movies** (EA logo and intro), an EXTRAS option.
+- A **live stat block** for memory editors such as Cheat Engine: your Legacy
+  boxer's attributes, skills, XP and money at a fixed, exported address
+  (`fnc_stats`), saved through the game's own code.
 
 <p align="center">
   <img src="docs/screenshot_2.png" width="49%" alt="Bare Knuckles: Heavyweight vs Middleweight Andre Bishop in The Pen">
@@ -114,6 +118,8 @@ and never overwrites it). The useful ones:
 | `fnc_dlc_unlock` | All DLC unlocked (`true`, default) or as on a console without EA's servers (`false`) |
 | `fnc_skill_level_cap` | Legacy Mode skill level cap: `220` (original) to `340`; default `320` |
 | `fnc_debug_menu` | The developer menu (restart after changing) |
+| `fnc_skip_intro` | Skip the EA logo and the intro movie at start-up (`false` by default) |
+| `fnc_stat_editor` | Keep the exported `fnc_stats` stat block in sync (`true`, default) |
 | `fnc_cache_drive` | The game's `cache:` drive, needed for replays (`true`, default); kept in `Documents\FNCReborn-TU2\cache_drive` |
 | `fnc_frame_rate` | Frame rate cap: `30` (original), `60` (default), `120` or `144` |
 | `vsync` | `true` or `false` |
@@ -137,6 +143,7 @@ changes and adds:
 | `config/fnc_manifest.toml` | Recompiler configuration for the **title update 2** executable |
 | `project/src/fnc_dlc_unlock.cpp` | Answers the game's DLC checks: boxers, venues, Bare Knuckles, boosts, XP packs |
 | `project/src/fnc_skill_cap.cpp` | The Legacy Mode skill level cap |
+| `project/src/fnc_stat_editor.cpp` | The live stat block (`fnc_stats`) |
 | `project/src/fnc_settings_menu.cpp` | Values for the DISPLAY and EXTRAS tabs |
 | `project/src/fnc_hooks.cpp`, `player_camera.cpp` | FNC Reborn's hooks, moved to their TU2 addresses; developer menu; the `cache:` drive |
 | `project/src/fnc_app.h` | Saves in `Documents\FNCReborn-TU2` |
